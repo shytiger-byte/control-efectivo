@@ -1237,11 +1237,16 @@
          ========================================================= -->
     <section id="tab-historial" class="section-stack hidden">
       <div class="card">
-        <div class="card-header-row">
+        <div class="card-header-row" style="flex-wrap:wrap;gap:8px;">
           <h2 class="card-title">Libro Diario (Movimientos)</h2>
-          <button type="button" onclick="exportarCSV()" class="pill-action-btn pill-emerald btn-touch">
-            <span>📥</span> Exportar Excel (CSV)
-          </button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" onclick="confirmarBorrarTodoCero()" class="pill-action-btn btn-touch" style="background:#FFF1F2;color:#9F1239;border:1px solid #FECDD3;">
+              <span>🗑️</span> Borrar Todo
+            </button>
+            <button type="button" onclick="exportarCSV()" class="pill-action-btn pill-emerald btn-touch">
+              <span>📥</span> Excel (CSV)
+            </button>
+          </div>
         </div>
 
         <input type="search" id="searchHistorial" oninput="renderHistorial()" placeholder="Buscar por cliente, rubro, MOV-0001 o cuenta..." />
@@ -1322,9 +1327,15 @@
           </label>
         </div>
 
-        <button type="button" onclick="confirmarRestaurarModeloAuditado()" class="btn-touch" style="width:100%;min-height:44px;border-radius:12px;border:1px solid #FECDD3;background:#FFF1F2;color:#9F1239;font-weight:800;font-size:12px;">
-          Restaurar datos originales del Excel Auditado (Modelo Final 5)
-        </button>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" onclick="confirmarBorrarTodoCero()" class="btn-touch" style="width:100%;min-height:48px;border-radius:12px;border:1.5px solid #E11D48;background:#FFF1F2;color:#9F1239;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span>🗑️</span> Borrar Todo y Empezar de Cero (Q0.00)
+          </button>
+
+          <button type="button" onclick="confirmarRestaurarModeloAuditado()" class="btn-touch" style="width:100%;min-height:44px;border-radius:12px;border:1px solid #CBD5E1;background:#F8FAFC;color:#475569;font-weight:700;font-size:12px;">
+            📥 Cargar Datos de Ejemplo (Modelo 5)
+          </button>
+        </div>
       </div>
 
       <!-- Guía rápida iPhone -->
@@ -1343,72 +1354,7 @@
   </main>
 
   <!-- =========================================================
-       BOTTOM FIXED NAVIGATION BAR (5 TABS)
-       ========================================================= -->
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button type="button" onclick="switchTab('resumen')" data-nav="resumen" class="nav-item active">
-        <span style="font-size:18px;line-height:1;">📊</span>
-        <span>Resumen</span>
-      </button>
-
-      <button type="button" onclick="switchTab('registrar')" data-nav="registrar" class="nav-item">
-        <span class="nav-plus-circle">+</span>
-        <span style="font-weight:800;color:#0B4F6C;">Registrar</span>
-      </button>
-
-      <button type="button" onclick="switchTab('cartera')" data-nav="cartera" class="nav-item">
-        <span style="font-size:18px;line-height:1;">⏳</span>
-        <span>Cartera</span>
-        <span id="navBadgeCartera" class="nav-badge hidden">0</span>
-      </button>
-
-      <button type="button" onclick="switchTab('historial')" data-nav="historial" class="nav-item">
-        <span style="font-size:18px;line-height:1;">📑</span>
-        <span>Historial</span>
-      </button>
-
-      <button type="button" onclick="switchTab('config')" data-nav="config" class="nav-item">
-        <span style="font-size:18px;line-height:1;">⚙️</span>
-        <span>Ajustes</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- =========================================================
-       MODAL 1: TARIFARIO OFICIAL CANTERA BASALTO
-       ========================================================= -->
-  <div id="modalTarifario" class="modal-backdrop hidden">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">Tarifario Oficial (Quetzales)</h3>
-          <p class="card-subtitle">Toca un concepto para cargar su rubro y tarifa</p>
-        </div>
-        <button type="button" onclick="closeModal('modalTarifario')" class="modal-close-btn">✕</button>
-      </div>
-      <div id="listaTarifarioModal" class="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 2: FLOTILLA / CAMIONES DE CLIENTES
-       ========================================================= -->
-  <div id="modalPlacas" class="modal-backdrop hidden">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">Camiones y Clientes Frecuentes</h3>
-          <p class="card-subtitle">Selecciona para autocompletar cliente y placa</p>
-        </div>
-        <button type="button" onclick="closeModal('modalPlacas')" class="modal-close-btn">✕</button>
-      </div>
-      <div id="listaPlacasModal" class="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 3: LIQUIDAR COBRO / PAGO PENDIENTE (1 TOQUE)
+       MODAL 3: LIQUIDAR COBRO / PAGO PENDIENTE (TOTAL O ABONO)
        ========================================================= -->
   <div id="modalLiquidar" class="modal-backdrop hidden">
     <div class="modal-sheet">
@@ -1421,7 +1367,31 @@
         <div style="background:#F8FAFC;padding:14px;border-radius:16px;border:1px solid #E2E8F0;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:800;color:#0F172A;" id="liqCliente">--</div>
           <div style="font-size:12px;color:#64748B;margin-top:3px;" id="liqDetalle">--</div>
-          <div style="font-size:20px;font-weight:800;color:#0B4F6C;margin-top:6px;" id="liqMonto">Q0.00</div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:8px;">
+            <span style="font-size:11px;font-weight:800;color:#64748B;text-transform:uppercase;">Saldo Pendiente:</span>
+            <span style="font-size:20px;font-weight:800;color:#0B4F6C;" id="liqMonto">Q0.00</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Modalidad de Liquidación</label>
+          <div class="grid-2">
+            <button type="button" id="btnLiqTotal" onclick="selectModoLiquidacion('total')" class="pago-btn btn-touch active-contado">
+              <span>✅</span> <span>Pago Total</span>
+            </button>
+            <button type="button" id="btnLiqParcial" onclick="selectModoLiquidacion('parcial')" class="pago-btn btn-touch">
+              <span>➗</span> <span>Abono Parcial</span>
+            </button>
+          </div>
+          <input type="hidden" id="liqModo" value="total" />
+        </div>
+
+        <div id="boxLiqMontoParcial" class="form-group hidden" style="background:#FFFBEB;padding:12px;border-radius:14px;border:1px solid #FDE68A;">
+          <label class="form-label" style="color:#92400E;">Monto del Abono en Quetzales (Q) *</label>
+          <input type="number" id="liqMontoParcialInput" inputmode="decimal" step="any" min="0.01" placeholder="Ej. 1000.00" oninput="actualizarRestanteParcial()" />
+          <div style="font-size:12px;font-weight:700;color:#92400E;margin-top:6px;">
+            Saldo que quedará pendiente: <strong id="liqRestantePreview">Q0.00</strong>
+          </div>
         </div>
 
         <div class="form-group">
@@ -1434,50 +1404,169 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Fecha real de pago</label>
-          <input type="date" id="liqFecha" />
+        <div class="grid-2 form-group">
+          <div>
+            <label class="form-label">Fecha real de pago</label>
+            <input type="date" id="liqFecha" />
+          </div>
+          <div>
+            <label class="form-label">No. Recibo / Boleta</label>
+            <input type="text" id="liqRecibo" placeholder="Opcional" />
+          </div>
         </div>
 
         <input type="hidden" id="liqMovId" />
 
         <button type="button" onclick="confirmarLiquidacion()" class="btn-emerald-full btn-touch">
-          ✅ CONFIRMAR PAGO Y ACTUALIZAR SALDO
+          ✅ CONFIRMAR Y ACTUALIZAR SALDOS
         </button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MODAL 4: CONFIRMACIÓN RESTAURAR DATOS
+       MODAL 4: CONFIRMACIÓN RESTAURAR DATOS DE EJEMPLO
        ========================================================= -->
   <div id="modalConfirmReset" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">¿Restaurar modelo auditado?</h3>
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">¿Cargar datos de ejemplo?</h3>
         <button type="button" onclick="closeModal('modalConfirmReset')" class="modal-close-btn">✕</button>
       </div>
       <div class="modal-body">
         <p style="margin:0 0 16px 0;font-size:13px;color:#475569;line-height:1.5;">
-          Se volverán a cargar los 7 movimientos originales (<strong>MOV-0001</strong> a <strong>MOV-0007</strong>) y saldos iniciales en Q0.00 del archivo Excel auditado.
+          Se cargarán los 7 movimientos de muestra (<strong>MOV-0001</strong> a <strong>MOV-0007</strong>) y saldos iniciales en Q0.00 del archivo Excel auditado.
         </p>
         <div class="grid-2">
           <button type="button" onclick="closeModal('modalConfirmReset')" class="btn-touch" style="min-height:46px;border:none;border-radius:12px;background:#F1F5F9;color:#334155;font-weight:800;font-size:13px;">
             Cancelar
           </button>
-          <button type="button" onclick="ejecutarRestauracionAuditada()" class="btn-touch" style="min-height:46px;border:none;border-radius:12px;background:#E11D48;color:#FFFFFF;font-weight:800;font-size:13px;">
-            Sí, Restaurar
+          <button type="button" onclick="ejecutarRestauracionAuditada()" class="btn-touch" style="min-height:46px;border:none;border-radius:12px;background:#0B4F6C;color:#FFFFFF;font-weight:800;font-size:13px;">
+            Sí, Cargar Ejemplo
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- =========================================================
+       MODAL 5: CONFIRMACIÓN BORRAR TODO Y EMPEZAR DE CERO
+       ========================================================= -->
+  <div id="modalConfirmBorrarTodo" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header" style="background:#FFF1F2;">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#9F1239;">⚠️ ¿Borrar Todo y Empezar de Cero?</h3>
+        <button type="button" onclick="closeModal('modalConfirmBorrarTodo')" class="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 16px 0;font-size:13px;color:#334155;line-height:1.5;">
+          ¿Seguro que deseas borrar <strong>TODOS los movimientos</strong>, cuentas por cobrar y dejar los saldos de Caja y Bancos en <strong>Q0.00</strong>? El próximo registro iniciará limpio en <strong>MOV-0001</strong>.
+        </p>
+        <div class="grid-2">
+          <button type="button" onclick="closeModal('modalConfirmBorrarTodo')" class="btn-touch" style="min-height:48px;border:none;border-radius:12px;background:#F1F5F9;color:#334155;font-weight:800;font-size:13px;">
+            Cancelar
+          </button>
+          <button type="button" onclick="ejecutarBorrarTodoCero()" class="btn-touch" style="min-height:48px;border:none;border-radius:12px;background:#E11D48;color:#FFFFFF;font-weight:800;font-size:13px;">
+            Sí, Borrar Todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: CONFIRMACIÓN ELIMINAR UN REGISTRO INDIVIDUAL
+       ========================================================= -->
+  <div id="modalConfirmDeleteOne" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">Eliminar Registro</h3>
+        <button type="button" onclick="closeModal('modalConfirmDeleteOne')" class="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 16px 0;font-size:13px;color:#475569;line-height:1.5;" id="deleteOneText">
+          ¿Deseas eliminar este movimiento y recalcular los saldos?
+        </p>
+        <input type="hidden" id="deleteOneMovId" />
+        <div class="grid-2">
+          <button type="button" onclick="closeModal('modalConfirmDeleteOne')" class="btn-touch" style="min-height:46px;border:none;border-radius:12px;background:#F1F5F9;color:#334155;font-weight:800;font-size:13px;">
+            Cancelar
+          </button>
+          <button type="button" onclick="ejecutarEliminarRegistro()" class="btn-touch" style="min-height:46px;border:none;border-radius:12px;background:#E11D48;color:#FFFFFF;font-weight:800;font-size:13px;">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: TARIFARIO OFICIAL
+       ========================================================= -->
+  <div id="modalTarifario" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">Tarifario Oficial de Referencia</h3>
+          <p style="margin:2px 0 0 0;font-size:12px;color:#64748B;">Toca un rubro o puesto para cargar su tarifa</p>
+        </div>
+        <button type="button" onclick="closeModal('modalTarifario')" class="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="listaTarifarioModal"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: FLOTILLA Y CLIENTES FRECUENTES
+       ========================================================= -->
+  <div id="modalPlacas" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;font-size:16px;font-weight:800;color:#0F172A;">Camiones / Placas Registradas</h3>
+          <p style="margin:2px 0 0 0;font-size:12px;color:#64748B;">Selecciona el camión para cargar cliente y condición</p>
+        </div>
+        <button type="button" onclick="closeModal('modalPlacas')" class="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="listaPlacasModal"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED BOTTOM NAVIGATION BAR (5 TABS)
+       ========================================================= -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" data-nav="resumen" onclick="switchTab('resumen')" class="nav-item active">
+        <span style="font-size:18px;">📊</span>
+        <span>Saldos</span>
+      </button>
+      <button type="button" data-nav="cartera" onclick="switchTab('cartera')" class="nav-item">
+        <span style="font-size:18px;">⏳</span>
+        <span>Cartera</span>
+        <span id="navBadgeCartera" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" data-nav="registrar" onclick="switchTab('registrar')" class="nav-item">
+        <span class="nav-plus-circle">+</span>
+        <span style="color:#0B4F6C;font-weight:800;">Registrar</span>
+      </button>
+      <button type="button" data-nav="historial" onclick="switchTab('historial')" class="nav-item">
+        <span style="font-size:18px;">📒</span>
+        <span>Historial</span>
+      </button>
+      <button type="button" data-nav="config" onclick="switchTab('config')" class="nav-item">
+        <span style="font-size:18px;">⚙️</span>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
     // =========================================================================
     // 1. CATALOGS & AUDITED EXCEL MODEL DATA (Modelo Final 5.xlsx)
     // =========================================================================
     const STORAGE_KEY = 'cantera_basalto_app_v1';
+    const CLEARED_FLAG_KEY = 'cantera_basalto_cleared';
 
     const CUENTAS = ['Caja Efectivo', 'Banrural', 'Banco Industrial', 'BAM'];
 
@@ -1674,11 +1763,39 @@
     let activeCarteraSub = 'cxc';
     let filtroHistorial = 'TODOS';
 
+    function getEmptyZeroState() {
+      const base = getDefaultState();
+      return {
+        ...base,
+        saldosIniciales: {
+          'Caja Efectivo': 0,
+          'Banrural': 0,
+          'Banco Industrial': 0,
+          'BAM': 0
+        },
+        arqueosReales: {
+          'Caja Efectivo': '',
+          'Banrural': '',
+          'Banco Industrial': '',
+          'BAM': ''
+        },
+        webhookUrl: (appState && appState.webhookUrl) || '',
+        flotilla: (appState && appState.flotilla) || base.flotilla,
+        movimientos: []
+      };
+    }
+
     function loadState() {
       try {
+        const wasCleared = localStorage.getItem(CLEARED_FLAG_KEY) === 'true';
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
+        if (!raw) {
+          return wasCleared ? getEmptyZeroState() : getDefaultState();
+        }
         const parsed = JSON.parse(raw);
+        if (wasCleared && (!Array.isArray(parsed.movimientos) || parsed.movimientos.length === 0)) {
+          return { ...getEmptyZeroState(), ...parsed, movimientos: [] };
+        }
         return { ...getDefaultState(), ...parsed };
       } catch (e) {
         return getDefaultState();
@@ -1779,10 +1896,14 @@
         let egr = 0;
 
         appState.movimientos.forEach(m => {
-          const importe = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
-          if (m.cuenta === c && m.estadoCobro === 'Pagado') {
-            if (m.tipo === 'Ingreso') ing += importe;
-            if (m.tipo === 'Egreso') egr += importe;
+          const totalMov = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+          const cobradoEfectivo = m.estadoCobro === 'Pagado'
+            ? totalMov
+            : (Number(m.montoPagado) || 0);
+
+          if (m.cuenta === c && cobradoEfectivo > 0) {
+            if (m.tipo === 'Ingreso') ing += cobradoEfectivo;
+            if (m.tipo === 'Egreso') egr += cobradoEfectivo;
           }
         });
 
@@ -1796,6 +1917,8 @@
 
       appState.movimientos.forEach(m => {
         const importe = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const pagado = m.estadoCobro === 'Pagado' ? importe : (Number(m.montoPagado) || 0);
+        const pendienteReal = Math.max(0, importe - pagado);
 
         if (m.tipo === 'Ingreso') {
           if (m.rubro === 'Traslado / Fondeo interno') {
@@ -1803,16 +1926,16 @@
           } else {
             ventasProductos += importe;
           }
-          if (m.estadoCobro !== 'Pagado') {
-            porCobrar += importe;
+          if (m.estadoCobro !== 'Pagado' && pendienteReal > 0.005) {
+            porCobrar += pendienteReal;
             countCxC++;
           }
         } else if (m.tipo === 'Egreso') {
           if (m.rubro !== 'Traslado / Fondeo interno') {
             gastosOperativos += importe;
           }
-          if (m.estadoCobro !== 'Pagado') {
-            porPagar += importe;
+          if (m.estadoCobro !== 'Pagado' && pendienteReal > 0.005) {
+            porPagar += pendienteReal;
             countCxP++;
           }
         }
@@ -2265,7 +2388,9 @@
       const agrupado = {};
 
       pendientes.forEach(m => {
-        const imp = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const totalMov = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const abonoPrevio = Number(m.montoPagado) || 0;
+        const imp = Math.max(0, totalMov - abonoPrevio);
         total += imp;
         const diff = m.fechaLimite ? diffDaysFromToday(m.fechaLimite) : 8;
         if (diff < 0) vencido += imp;
@@ -2318,7 +2443,9 @@
       }
 
       listaEl.innerHTML = pendientes.map(m => {
-        const imp = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const totalMov = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const abonoPrevio = Number(m.montoPagado) || 0;
+        const imp = Math.max(0, totalMov - abonoPrevio);
         const diff = m.fechaLimite ? diffDaysFromToday(m.fechaLimite) : 8;
 
         let badgeClass = 'badge badge-sky';
@@ -2331,15 +2458,16 @@
           badgeText = `⚠️ POR VENCER (${diff} día/s)`;
         }
 
-        const btnLabel = activeCarteraSub === 'cxc' ? '💵 Cobrar' : '💸 Pagar';
+        const btnLabel = activeCarteraSub === 'cxc' ? '💰 Registrar Cobro' : '💸 Registrar Pago';
 
         return `
           <div class="card">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
               <div>
-                <div style="display:flex;align-items:center;gap:6px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="badge badge-neutral">${m.id}</span>
-                  <span style="font-size:11px;font-weight:700;color:#64748B;">Fecha: ${formatShortDate(m.fecha)}</span>
+                  <span style="font-size:11px;font-weight:700;color:#64748B;">Venta: ${formatShortDate(m.fecha)}</span>
+                  ${abonoPrevio > 0 ? `<span class="badge badge-emerald">Abonado: ${formatQ(abonoPrevio)}</span>` : ''}
                 </div>
                 <div style="font-size:16px;font-weight:800;color:#0F172A;margin-top:6px;">${m.cliente || 'Sin nombre'}</div>
                 <div style="font-size:12px;color:#475569;margin-top:2px;">${m.rubro} (${m.cantidad} × ${formatQ(m.precioUnitario)})</div>
@@ -2352,7 +2480,7 @@
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #F1F5F9;">
               <span class="${badgeClass}">${badgeText}</span>
-              <button type="button" onclick="openLiquidarModal('${m.id}')" class="btn-touch" style="border:none;border-radius:10px;padding:8px 14px;background:#059669;color:#FFFFFF;font-size:12px;font-weight:800;">
+              <button type="button" onclick="openLiquidarModal('${m.id}')" class="btn-touch" style="border:none;border-radius:10px;padding:9px 14px;background:#059669;color:#FFFFFF;font-size:12px;font-weight:800;">
                 ${btnLabel}
               </button>
             </div>
@@ -2361,42 +2489,97 @@
       }).join('');
     }
 
+    let currentLiquidarSaldo = 0;
+
     function openLiquidarModal(movId) {
       const m = appState.movimientos.find(x => x.id === movId);
       if (!m) return;
-      const imp = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+      const totalMov = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+      const abonoPrevio = Number(m.montoPagado) || 0;
+      currentLiquidarSaldo = Math.max(0, totalMov - abonoPrevio);
 
       document.getElementById('modalLiquidarTitulo').textContent = m.tipo === 'Ingreso'
-        ? `Liquidar Cobro · ${m.id}`
-        : `Liquidar Pago · ${m.id}`;
+        ? `Registrar Cobro · ${m.id}`
+        : `Registrar Pago · ${m.id}`;
       document.getElementById('liqCliente').textContent = m.cliente || 'Sin nombre';
-      document.getElementById('liqDetalle').textContent = `${m.rubro} · Fecha original ${formatShortDate(m.fecha)}`;
-      document.getElementById('liqMonto').textContent = formatQ(imp);
+      document.getElementById('liqDetalle').textContent = `${m.rubro} · Fecha ${formatShortDate(m.fecha)}${abonoPrevio > 0 ? ' · Ya abonado: ' + formatQ(abonoPrevio) : ''}`;
+      document.getElementById('liqMonto').textContent = formatQ(currentLiquidarSaldo);
       document.getElementById('liqCuenta').value = m.cuenta || 'Caja Efectivo';
       document.getElementById('liqFecha').value = getTodayISO();
+      document.getElementById('liqRecibo').value = '';
       document.getElementById('liqMovId').value = m.id;
+      document.getElementById('liqMontoParcialInput').value = '';
+      document.getElementById('liqRestantePreview').textContent = formatQ(currentLiquidarSaldo);
+      selectModoLiquidacion('total');
 
       openModal('modalLiquidar');
+    }
+
+    function selectModoLiquidacion(modo) {
+      document.getElementById('liqModo').value = modo;
+      document.getElementById('btnLiqTotal').className = modo === 'total' ? 'pago-btn btn-touch active-contado' : 'pago-btn btn-touch';
+      document.getElementById('btnLiqParcial').className = modo === 'parcial' ? 'pago-btn btn-touch active-credito' : 'pago-btn btn-touch';
+      document.getElementById('boxLiqMontoParcial').classList.toggle('hidden', modo !== 'parcial');
+      actualizarRestanteParcial();
+    }
+
+    function actualizarRestanteParcial() {
+      const abono = parseFloat(document.getElementById('liqMontoParcialInput').value) || 0;
+      const restante = Math.max(0, currentLiquidarSaldo - abono);
+      document.getElementById('liqRestantePreview').textContent = formatQ(restante);
     }
 
     function confirmarLiquidacion() {
       const movId = document.getElementById('liqMovId').value;
       const cuenta = document.getElementById('liqCuenta').value;
       const fechaPago = document.getElementById('liqFecha').value || getTodayISO();
+      const recibo = document.getElementById('liqRecibo').value.trim();
+      const modo = document.getElementById('liqModo').value;
 
       const m = appState.movimientos.find(x => x.id === movId);
       if (!m) return;
 
-      m.cuenta = cuenta;
-      m.estadoCobro = 'Pagado';
-      m.fechaPago = fechaPago;
+      const totalMov = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+      const abonoPrevio = Number(m.montoPagado) || 0;
+      const pendienteActual = Math.max(0, totalMov - abonoPrevio);
+
+      if (modo === 'parcial') {
+        const abonoNuevo = parseFloat(document.getElementById('liqMontoParcialInput').value);
+        if (!abonoNuevo || abonoNuevo <= 0) {
+          showToast('Ingresa un monto de abono válido', '⚠️');
+          return;
+        }
+        if (abonoNuevo >= pendienteActual - 0.005) {
+          // Si el abono cubre el total pendiente, liquidar completamente
+          m.cuenta = cuenta;
+          m.montoPagado = totalMov;
+          m.estadoCobro = 'Pagado';
+          m.fechaPago = fechaPago;
+          if (recibo) m.factura = m.factura ? `${m.factura} / ${recibo}` : recibo;
+          showToast(`${m.id} liquidado por completo en ${cuenta}`);
+        } else {
+          // Registrar abono parcial como ingreso/egreso cobrado hoy y reducir saldo pendiente de la factura
+          m.montoPagado = abonoPrevio + abonoNuevo;
+          const notaAbono = `Abono ${formatQ(abonoNuevo)} (${formatShortDate(fechaPago)})${recibo ? ' Rec: ' + recibo : ''}`;
+          m.notas = m.notas ? `${m.notas} · ${notaAbono}` : notaAbono;
+          m.cuenta = cuenta;
+          showToast(`Abono de ${formatQ(abonoNuevo)} aplicado a ${m.id}`);
+        }
+      } else {
+        m.cuenta = cuenta;
+        m.montoPagado = totalMov;
+        m.estadoCobro = 'Pagado';
+        m.fechaPago = fechaPago;
+        if (recibo) m.factura = m.factura ? `${m.factura} / ${recibo}` : recibo;
+        showToast(`${m.id} marcado como PAGADO en ${cuenta}`);
+      }
 
       saveState();
       syncToWebhookIfConfigured([m]);
       closeModal('modalLiquidar');
-      renderCartera();
+      if (activeTab === 'cartera') renderCartera();
+      if (activeTab === 'historial') renderHistorial();
       renderResumen();
-      showToast(`${m.id} marcado como PAGADO en ${cuenta}`);
     }
 
     // =========================================================================
@@ -2429,12 +2612,14 @@
 
       const container = document.getElementById('listaHistorial');
       if (lista.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center;font-size:13px;color:#64748B;padding:24px;">No se encontraron registros con ese filtro.</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center;font-size:13px;color:#64748B;padding:24px;">No hay movimientos registrados. Usa el botón <strong>+ Registrar</strong> abajo para empezar.</div>`;
         return;
       }
 
       container.innerHTML = lista.map(m => {
         const imp = (Number(m.cantidad) || 0) * (Number(m.precioUnitario) || 0);
+        const abonoPrevio = Number(m.montoPagado) || 0;
+        const saldoPend = Math.max(0, imp - abonoPrevio);
         const isIng = m.tipo === 'Ingreso';
         const isPend = m.estadoCobro !== 'Pagado';
 
@@ -2454,7 +2639,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
               <div style="font-size:14px;font-weight:800;color:#0F172A;">${m.rubro}</div>
               <span class="badge ${isPend ? 'badge-amber' : 'badge-emerald'}">
-                ${isPend ? '⏳ Pendiente' : '✔ Pagado'}
+                ${isPend ? `⏳ Pend: ${formatQ(saldoPend)}` : '✔ Pagado'}
               </span>
             </div>
 
@@ -2464,6 +2649,17 @@
             </div>
 
             ${m.notas ? `<div style="margin-top:8px;font-size:11px;color:#475569;background:#F8FAFC;padding:6px 10px;border-radius:8px;border:1px solid #E2E8F0;">📝 ${m.notas}</div>` : ''}
+
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #F1F5F9;">
+              ${isPend ? `
+                <button type="button" onclick="openLiquidarModal('${m.id}')" class="pill-action-btn pill-emerald btn-touch">
+                  <span>💰</span> ${isIng ? 'Registrar Cobro' : 'Registrar Pago'}
+                </button>
+              ` : ''}
+              <button type="button" onclick="confirmarEliminarRegistro('${m.id}')" class="pill-action-btn btn-touch" style="background:#FFF1F2;color:#9F1239;">
+                <span>🗑️</span> Eliminar
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2641,12 +2837,53 @@
     }
 
     function ejecutarRestauracionAuditada() {
+      localStorage.removeItem(CLEARED_FLAG_KEY);
       appState = getDefaultState();
       saveState();
       closeModal('modalConfirmReset');
       renderResumen();
-      renderConfig();
-      showToast('Modelo auditado restaurado (MOV-0001 a MOV-0007)');
+      if (activeTab === 'historial') renderHistorial();
+      if (activeTab === 'cartera') renderCartera();
+      if (activeTab === 'config') renderConfig();
+      showToast('Datos de ejemplo cargados (MOV-0001 a MOV-0007)');
+    }
+
+    function confirmarBorrarTodoCero() {
+      openModal('modalConfirmBorrarTodo');
+    }
+
+    function ejecutarBorrarTodoCero() {
+      localStorage.setItem(CLEARED_FLAG_KEY, 'true');
+      appState = getEmptyZeroState();
+      saveState();
+      closeModal('modalConfirmBorrarTodo');
+      resetFormRegistro();
+      renderResumen();
+      if (activeTab === 'historial') renderHistorial();
+      if (activeTab === 'cartera') renderCartera();
+      if (activeTab === 'config') renderConfig();
+      showToast('Todo borrado. Saldos en Q0.00 (listo para MOV-0001)', '🧹');
+    }
+
+    function confirmarEliminarRegistro(movId) {
+      const m = appState.movimientos.find(x => x.id === movId);
+      if (!m) return;
+      document.getElementById('deleteOneMovId').value = movId;
+      document.getElementById('deleteOneText').innerHTML = `¿Deseas eliminar el registro <strong>${m.id}</strong> (${m.rubro}${m.cliente ? ' · ' + m.cliente : ''}) y recalcular los saldos?`;
+      openModal('modalConfirmDeleteOne');
+    }
+
+    function ejecutarEliminarRegistro() {
+      const movId = document.getElementById('deleteOneMovId').value;
+      appState.movimientos = appState.movimientos.filter(x => x.id !== movId);
+      if (appState.movimientos.length === 0) {
+        localStorage.setItem(CLEARED_FLAG_KEY, 'true');
+      }
+      saveState();
+      closeModal('modalConfirmDeleteOne');
+      renderHistorial();
+      renderResumen();
+      showToast(`Registro ${movId} eliminado`, '🗑️');
     }
 
     // =========================================================================
